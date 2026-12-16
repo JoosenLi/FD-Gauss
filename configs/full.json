@@ -1,0 +1,64 @@
+{
+  "seed": 0,
+  "cg_iterations": 100,
+  "cs_iterations": 400,
+  "cs_tv_weight": 4.6875e-05,
+  "steps": 30000,
+  "warmup_steps": 300,
+  "primitives": 8000,
+  "b2b_primitives": 2400,
+  "batch_samples": 13210,
+  "data_loss": "huber",
+  "warmup_lr": 0.05,
+  "weight_lr": 0.003,
+  "geometry_lr": 0.001,
+  "scale_lr": 0.003,
+  "inr_lr": 0.005,
+  "blind_weight": 0.1,
+  "b2b_steps": 300000,
+  "inr": {
+    "encoding": {
+      "otype": "HashGrid",
+      "n_levels": 6,
+      "n_features_per_level": 2,
+      "log2_hashmap_size": 13,
+      "base_resolution": 16,
+      "per_level_scale": 1.35
+    },
+    "network": {
+      "otype": "FullyFusedMLP",
+      "activation": "ReLU",
+      "output_activation": "None",
+      "n_neurons": 32,
+      "n_hidden_layers": 2
+    }
+  },
+  "prior_cg_iterations": 30,
+  "prior_cg_density": true,
+  "cg_density": false,
+  "stage_steps": [
+    2800,
+    4600,
+    22600
+  ],
+  "stage_plan": "mu_first",
+  "cosine_schedule": true,
+  "ridge_init": true,
+  "ridge_samples": 20000,
+  "min_scale": 0.008,
+  "tv_weight": 0.0879,
+  "tv_samples": 8192,
+  "tv_delta": 0.001,
+  "tv_spacing_grid": 48,
+  "inr_steps": 1200,
+  "inr_warmup_steps": 600,
+  "inr_tv_weight": 0.001,
+  "b2b_stage_steps": [
+    2800,
+    4600,
+    292600
+  ],
+  "b2b_scale_lr": 0.006,
+  "inr_full_grid_warmup": true,
+  "tiled_fourier": true
+}
