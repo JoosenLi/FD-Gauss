@@ -34,12 +34,12 @@ Gaussian primitives have a **closed-form Fourier transform**, so an image made o
 
 ## 🔑 Key ideas
 
-| | |
-| --- | --- |
-| 🎯 **Integral-Parameterized Gaussians (IPG)** | Each primitive stores its *integral* rather than its peak amplitude, which separates energy from shape. We prove this gives a better-conditioned fit in k-space, especially for center-weighted trajectories. |
-| 📡 **Fourier coil sensitivities** | Coil maps live in a compact Fourier basis and become simple frequency shifts. One shared set of Gaussians yields every coil's signal in closed form, so the parameter count does not grow with the number of coils. |
-| 🧭 **Continuous TV prior** | Total variation is estimated by Monte Carlo sampling of analytical gradients, so no voxel grid is reintroduced. |
-| ⚡ **Fused CUDA kernels** | Custom kernels compute the 3D Gaussian Fourier transform and its gradients at scale. |
+| | | Code |
+| --- | --- | --- |
+| 🎯 **Integral-Parameterized Gaussians (IPG)** | Each primitive stores its *integral* rather than its peak amplitude, which separates energy from shape. We prove this gives a better-conditioned fit in k-space, especially for center-weighted trajectories. | [`StaticGaussian3D`](recon/models/gaussian.py#L46) · [`_amplitude`](recon/models/fourier.py#L24) |
+| 📡 **Fourier coil sensitivities** | Coil maps live in a compact Fourier basis and become simple frequency shifts. One shared set of Gaussians yields every coil's signal in closed form, so the parameter count does not grow with the number of coils. | [`analytical_gaussian_fourier_3d`](recon/models/fourier.py#L33) · [`shifted_coil_trajectory_3d`](recon/models/fourier.py#L117) · [`coil_gaussian_fourier_3d`](recon/models/fourier.py#L129) |
+| 🧭 **Continuous TV prior** | Total variation is estimated by Monte Carlo sampling of analytical gradients, so no voxel grid is reintroduced. | [`sampled_tv`](recon/continuous_tv.py#L92) |
+| ⚡ **Fused CUDA kernels** | Custom kernels compute the 3D Gaussian Fourier transform and its gradients at scale. | [`gaussian_ktile3d_kernel.cu`](recon/cuda/gaussian_ktile3d_kernel.cu#L73) · [`gaussian_ft3d_kernel.cu`](recon/cuda/gaussian_ft3d_kernel.cu#L93) |
 
 ## 📊 Results
 
