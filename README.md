@@ -1,46 +1,96 @@
-# 3D MRI reconstruction demo
+# FD-Gauss: Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction
 
-One fixed **s04 brain phantom, 128³, 15 coils, 3D radial 1024 spokes × 129 samples, SNR 50 dB**. Includes k-space, trajectory, fitted coil sensitivities, and an evaluation reference. No external data is required.
+Qiaoxin Li\*, Pierre-Antoine Comby\*, Chaithya Giliyar Radhakrishna, Philippe Ciuciu
+MIND, Inria, CEA, Université Paris-Saclay · NeuroSpin, CEA, Université Paris-Saclay
+<sub>\* Equal contribution</sub>
 
-[Reconstruction figure](results/comparison.png) · [Metrics](results/metrics.md) · [Coil sensitivities](results/csm_comparison.png)
+This repository contains the source code to reproduce the results of our paper.
 
-## Install and run
+FD-Gauss represents the MRI image as continuous Gaussian primitives and fits them **directly to the acquired non-Cartesian multi-coil k-space**, with no rasterization and no NUFFT during optimization.
 
-Requires Python 3.10, `python3-venv`, `git`, `g++`, and one NVIDIA GPU with a CUDA 12.4-compatible driver. Installation needs internet access and approximately 8 GB of disk space. Tested on RTX 6000 Ada.
+## Highlights
+
+- **Integral-Parameterized Gaussians (IPG).** Each primitive is parameterized by its integral instead of its peak amplitude, which separates its energy from its covariance. This gives a provably better-conditioned fit in k-space.
+- **Fourier coil sensitivities.** Coil sensitivities live in a compact Fourier basis and act as spectral shifts. One shared Gaussian representation therefore yields every coil's signal at any k-space location in closed form.
+- **Continuous TV prior.** Total variation is estimated by Monte Carlo sampling of the Gaussians' analytical spatial gradients, so the voxel grid never comes back.
+- **Fused CUDA kernels** for the analytical 3D Gaussian Fourier transform and its gradients.
+
+## Architecture
+
+![FD-Gauss architecture](assets/architecture.png)
+
+**(A)** Voxel-based methods optimize a discrete image through the sampled multi-coil Fourier operator. **(B)** Continuous representations such as INRs and Gaussian splatting first rasterize onto a voxel grid before enforcing data consistency in the Fourier domain. **(C)** FD-Gauss evaluates the model analytically in the Fourier domain. Coil sensitivities act as spectral shifts, the signal is computed only at the acquired coordinates, and gradients flow straight to the primitive parameters.
+
+## Results
+
+The benchmark is a 3D brain phantom at 128³ with 15 coils, sampled by 3D radial acquisition (1024 spokes × 129 samples) at 50 dB SNR.
+
+### Reconstruction
+
+![Reconstruction comparison](results/comparison.png)
+
+### Metrics
+
+| Method | PSNR (dB) ↑ | SSIM ↑ | Time (s) | GPU memory (GiB) |
+| --- | ---: | ---: | ---: | ---: |
+| iNUFFT | 18.16 | 0.1738 | 1.2 | — |
+| SENSE-CG | 30.74 | 0.4885 | 26.7 | 1.311 |
+| CS-TV | 32.24 | 0.9779 | 57.6 | 1.600 |
+| HashINR | 33.66 | 0.9661 | 160.5 | 2.127 |
+| Raster Gaussian | 36.02 | 0.9888 | 6207.7 | 1.334 |
+| B2B (N=2400) | 33.89 | 0.9802 | 694.1 | 0.824 |
+| **FD-Gauss (IPG)** | **37.01** | **0.9907** | 1708.9 | 0.914 |
+
+Measured on one RTX 6000 Ada GPU. Full evaluation details are in [results/metrics.md](results/metrics.md).
+
+## Installation
+
+Requirements: Python 3.10, `python3-venv`, `git`, `g++`, and an NVIDIA GPU with a CUDA 12.4-compatible driver.
 
 ```bash
+git clone https://github.com/JoosenLi/FD-Gauss.git
+cd FD-Gauss
 bash setup.sh
+```
+
+`setup.sh` creates an isolated virtual environment and a local CUDA toolkit, then builds the CUDA kernels.
+
+## Reproducing the results
+
+The k-space data, trajectory, Fourier coil sensitivities and evaluation reference are all in `data/`, so no download is needed.
+
+**Reconstruction figure and metrics.** This command runs every method with the paper's settings, then writes `comparison.png`, `metrics.md` and `summary.json` to the output folder. It takes about 2.5 hours on one RTX 6000 Ada.
+
+```bash
 bash demo.sh --config configs/full.json --output outputs/reproduce
 ```
 
-Setup creates an isolated environment and local CUDA toolkit. The full run takes approximately **2.5 hours on one RTX 6000 Ada**, excluding installation. Reconstructions, `comparison.png`, and metrics are saved in `outputs/reproduce/`.
-
-For a quick execution check (a few minutes, reduced training budget):
+**GPU memory column.** To add measured GPU memory to the metrics table, profile the finished run and rebuild the summary:
 
 ```bash
-bash demo.sh --output outputs/check
+.venv/bin/python scripts/profile_memory.py --output outputs/reproduce
+.venv/bin/python scripts/summarize.py --output outputs/reproduce
 ```
 
-Select methods or a GPU with `--methods cg ipg --gpu 0`. 
+**Quick check.** To confirm the setup works, run a shorter version in a few minutes:
 
-## What is reproduced
+```bash
+bash demo.sh --output outputs/quick
+```
 
-This repository provides a minimal, self-contained implementation for reproducing the baseline and proposed reconstruction methods. The original MATLAB simulation code is omitted to avoid requiring a mixed MATLAB/Python environment; simulated k-space and fitted Fourier coil sensitivity maps (CSMs) are provided instead. The full source code will be released publicly upon acceptance.
+**Options.** To run a subset of methods or choose a GPU, pass for example `--methods ipg cs inr --gpu 0`. The available methods are `inufft`, `cg`, `cs`, `inr`, `raster`, `b2b` and `ipg`.
 
-For NUFFT-based methods, the Fourier CSMs are evaluated at reconstruction-grid centers, so all methods use the same underlying sensitivity model for a controlled reconstruction comparison. Generating these 15-coil 3D grids locally also keeps the supplementary archive below the 100 MB limit. The results on real 3 T acquisitions in paper support the practical applicability of the Fourier CSM representation. 
+## Repository structure
 
-- **Methods:** iNUFFT, SENSE-CG, CS-TV, HashINR, Raster Gaussian, B2B, and IPG. Exact budgets are in [configs/full.json](configs/full.json).
-- **Initialization:** Gaussian/B2B, HashINR and CS-TV use the same 30-step density-weighted CG. 
-- **Evaluation:** continuous models are rendered at 256³ and averaged to 128³. PSNR and 3D magnitude SSIM use global complex alignment. The reference is used only for evaluation.
-
-## Files
-
-| Folder | Contents |
+| Path | Contents |
 | --- | --- |
-| `data/` | Fixed inputs, reference, metadata, and checksums |
-| `recon/` | Reconstruction models, solvers, and CUDA kernels |
-| `configs/` | Full and quick training settings |
-| `results/` | Completed full-budget results and CSM figure |
-| `scripts/`, `tests/` | Plotting, packaging, and numerical checks |
+| `recon/` | Gaussian models, analytical Fourier forward model, baselines, CUDA kernels |
+| `configs/` | Training settings for the full and quick runs |
+| `data/` | Acquisition, Fourier coil sensitivities, reference, checksums |
+| `scripts/` | Summary, plotting and profiling tools |
+| `results/` | Figures and metrics from the full run |
+| `tests/` | Numerical checks of the operators |
 
-The phantom is derived from BrainWeb. HashINR uses NVIDIA [tiny-cuda-nn](https://github.com/NVlabs/tiny-cuda-nn); B2B is a single-contrast 3D adaptation of *Back to Basis*. Dependencies retain their upstream licenses.
+## Acknowledgements
+
+The phantom is derived from [BrainWeb](https://brainweb.bic.mni.mcgill.ca/). The HashINR baseline uses NVIDIA [tiny-cuda-nn](https://github.com/NVlabs/tiny-cuda-nn), and B2B is a 3D adaptation of *Back to Basis*. NUFFT operators come from [mri-nufft](https://github.com/mind-inria/mri-nufft). Third-party dependencies keep their own licenses.
