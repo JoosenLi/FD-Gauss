@@ -8,6 +8,10 @@
 
 MIND, Inria, CEA, Université Paris-Saclay · NeuroSpin, CEA, Université Paris-Saclay
 
+**ICLR 2027**
+
+[![Paper](https://img.shields.io/badge/Paper-HAL-B03532?logo=read.cv&logoColor=white)](https://hal.science/hal-05911815)
+[![OpenReview](https://img.shields.io/badge/OpenReview-ICLR%202027-8C1B13)](https://openreview.net/forum?id=tiQ6lcUGvB)
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CUDA%2012.4-EE4C2C?logo=pytorch&logoColor=white)
 ![CUDA](https://img.shields.io/badge/Custom-CUDA%20kernels-76B900?logo=nvidia&logoColor=white)
@@ -108,6 +112,25 @@ FD-Gauss/
 ├── scripts/     summary, plotting and profiling tools
 ├── results/     figures and metrics from the full run
 └── tests/       numerical checks of the operators
+```
+
+## 📄 Paper
+
+**Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction**
+Qiaoxin Li, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu. *ICLR 2027.*
+
+📖 Read the paper on [HAL](https://hal.science/hal-05911815) · 💬 Reviews on [OpenReview](https://openreview.net/forum?id=tiQ6lcUGvB)
+
+If you find this work useful, please cite:
+
+```bibtex
+@inproceedings{li2027fdgauss,
+  title     = {Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction},
+  author    = {Li, Qiaoxin and Comby, Pierre-Antoine and Giliyar Radhakrishna, Chaithya and Ciuciu, Philippe},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://hal.science/hal-05911815}
+}
 ```
 
 ## 🙏 Acknowledgements
