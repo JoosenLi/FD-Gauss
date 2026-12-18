@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/cc1e8eac-380a-42d3-bc00-6342207cb030
 
 <div align="center">
 
@@ -39,6 +38,9 @@ Gaussian primitives have a **closed-form Fourier transform**, so an image made o
 <b>(B)</b> INRs and Gaussian splatting rasterize onto a grid before data consistency.
 <b>(C)</b> <b>FD-Gauss</b> evaluates the signal analytically at the acquired k-space locations, with coil sensitivities acting as spectral shifts.
 </sub></p>
+
+https://github.com/user-attachments/assets/cc1e8eac-380a-42d3-bc00-6342207cb030
+
 
 ## 🔑 Key ideas
 
