@@ -129,7 +129,7 @@ If you find this work useful, please cite:
   author    = {Li, Qiaoxin and Comby, Pierre-Antoine and Giliyar Radhakrishna, Chaithya and Ciuciu, Philippe},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027},
-  url       = {https://hal.science/hal-05911815}
+  url       = {https://openreview.net/forum?id=tiQ6lcUGvB}
 }
 ```
 
