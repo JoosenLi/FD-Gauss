@@ -39,7 +39,9 @@ Gaussian primitives have a **closed-form Fourier transform**, so an image made o
 <b>(C)</b> <b>FD-Gauss</b> evaluates the signal analytically at the acquired k-space locations, with coil sensitivities acting as spectral shifts.
 </sub></p>
 
-https://github.com/user-attachments/assets/cc1e8eac-380a-42d3-bc00-6342207cb030
+
+https://github.com/user-attachments/assets/a737f60b-f2c3-4e9b-87fc-041aedba84b1
+
 
 
 ## 🔑 Key ideas
