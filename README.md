@@ -3,9 +3,7 @@
 
 <div align="center">
 
-# FD-Gauss
-
-### Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction
+# Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction
 
 **Qiaoxin Li**<sup>1,2</sup> · **Pierre-Antoine Comby**<sup>1,2</sup> · **Wenqi Huang**<sup>3</sup> · **Chaithya Giliyar Radhakrishna**<sup>1,2</sup> · **Philippe Ciuciu**<sup>1,2</sup>
 
@@ -27,16 +25,16 @@
 
 ## ✨ Overview
 
-Gaussian primitives have a **closed-form Fourier transform**, so an image made of Gaussians can be matched to MRI measurements exactly where they were acquired. FD-Gauss takes this idea all the way: optimization runs **entirely in the Fourier domain**, from the primitives to the multi-coil non-Cartesian k-space samples.
+Gaussian primitives have a **closed-form Fourier transform**, so an image made of Gaussians can be matched to MRI measurements exactly where they were acquired. Our method takes this idea all the way: optimization runs **entirely in the Fourier domain**, from the primitives to the multi-coil non-Cartesian k-space samples.
 
 <p align="center">
-  <img src="assets/architecture.png" width="100%" alt="FD-Gauss architecture">
+  <img src="assets/architecture.png" width="100%" alt="Architecture">
 </p>
 
 <p align="center"><sub>
 <b>(A)</b> Voxel methods optimize a discrete image through a NUFFT.
 <b>(B)</b> INRs and Gaussian splatting rasterize onto a grid before data consistency.
-<b>(C)</b> <b>FD-Gauss</b> evaluates the signal analytically at the acquired k-space locations, with coil sensitivities acting as spectral shifts.
+<b>(C)</b> <b>Our Fourier-dual formulation</b> evaluates the signal analytically at the acquired k-space locations, with coil sensitivities acting as spectral shifts.
 </sub></p>
 
 
@@ -69,9 +67,9 @@ https://github.com/user-attachments/assets/a737f60b-f2c3-4e9b-87fc-041aedba84b1
 | HashINR | Neural field | 33.66 | 0.9661 | 160.5 | 2.127 |
 | Raster Gaussian | Gaussian | 36.02 | 0.9888 | 6207.7 | 1.334 |
 | B2B (N=2400) | Gaussian | 33.89 | 0.9802 | 694.1 | 0.824 |
-| **FD-Gauss (ours)** | **Gaussian** | **37.01** | **0.9907** | 1708.9 | 0.914 |
+| **Ours (IPG)** | **Gaussian** | **37.01** | **0.9907** | 1708.9 | 0.914 |
 
-FD-Gauss gives the **best PSNR and SSIM**. It is **+1 dB** over the strongest Gaussian baseline while running **3.6× faster**, and it uses less GPU memory than every voxel and neural-field method. Timings are on one RTX 6000 Ada; full evaluation details are in [results/metrics.md](results/metrics.md).
+Our method gives the **best PSNR and SSIM**. It is **+1 dB** over the strongest Gaussian baseline while running **3.6× faster**, and it uses less GPU memory than every voxel and neural-field method. Timings are on one RTX 6000 Ada; full evaluation details are in [results/metrics.md](results/metrics.md).
 
 ## 🚀 Getting started
 
