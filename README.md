@@ -7,9 +7,9 @@
 
 ### Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction
 
-**Qiaoxin Li** · **Pierre-Antoine Comby** · **Chaithya Giliyar Radhakrishna** · **Philippe Ciuciu**
+**Qiaoxin Li** · **Pierre-Antoine Comby** · **Wenqi Huang** · **Chaithya Giliyar Radhakrishna** · **Philippe Ciuciu**
 
-MIND, Inria, CEA, Université Paris-Saclay · NeuroSpin, CEA, Université Paris-Saclay
+MIND, Inria, CEA, Université Paris-Saclay · NeuroSpin, CEA, Université Paris-Saclay · Technical University of Munich (TUM)
 
 **ICLR 2027**
 
@@ -125,7 +125,7 @@ FD-Gauss/
 ## 📄 Paper
 
 **Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction**
-Qiaoxin Li, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu. *ICLR 2027.*
+Qiaoxin Li, Pierre-Antoine Comby, Wenqi Huang, Chaithya Giliyar Radhakrishna, Philippe Ciuciu. *ICLR 2027.*
 
 📖 Read the paper on [HAL](https://hal.science/hal-05911815) · 💬 Reviews on [OpenReview](https://openreview.net/forum?id=tiQ6lcUGvB)
 
@@ -134,7 +134,7 @@ If you find this work useful, please cite:
 ```bibtex
 @inproceedings{li2027fdgauss,
   title     = {Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction},
-  author    = {Li, Qiaoxin and Comby, Pierre-Antoine and Giliyar Radhakrishna, Chaithya and Ciuciu, Philippe},
+  author    = {Li, Qiaoxin and Comby, Pierre-Antoine and Huang, Wenqi and Giliyar Radhakrishna, Chaithya and Ciuciu, Philippe},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027},
   url       = {https://openreview.net/forum?id=tiQ6lcUGvB}
