@@ -7,9 +7,9 @@
 
 ### Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction
 
-**Qiaoxin Li** · **Pierre-Antoine Comby** · **Wenqi Huang** · **Chaithya Giliyar Radhakrishna** · **Philippe Ciuciu**
+**Qiaoxin Li**<sup>1,2</sup> · **Pierre-Antoine Comby**<sup>1,2</sup> · **Wenqi Huang**<sup>3</sup> · **Chaithya Giliyar Radhakrishna**<sup>1,2</sup> · **Philippe Ciuciu**<sup>1,2</sup>
 
-MIND, Inria, CEA, Université Paris-Saclay · NeuroSpin, CEA, Université Paris-Saclay · Technical University of Munich (TUM)
+<sup>1</sup>MIND, Inria, CEA, Université Paris-Saclay · <sup>2</sup>NeuroSpin, CEA, Université Paris-Saclay · <sup>3</sup>Technical University of Munich (TUM)
 
 **ICLR 2027**
 
