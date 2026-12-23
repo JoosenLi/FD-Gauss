@@ -7,7 +7,7 @@
 
 **Qiaoxin Li**<sup>1,2</sup> · **Pierre-Antoine Comby**<sup>1,2</sup> · **Wenqi Huang**<sup>3</sup> · **Chaithya Giliyar Radhakrishna**<sup>1,2</sup> · **Philippe Ciuciu**<sup>1,2</sup>
 
-<sup>1</sup>MIND, Inria, CEA, Université Paris-Saclay · <sup>2</sup>NeuroSpin, CEA, Université Paris-Saclay · <sup>3</sup>Technical University of Munich (TUM)
+<sup>1</sup>MIND, Inria, CEA, Université Paris-Saclay · <sup>2</sup>NeuroSpin, CEA, Université Paris-Saclay · <sup>3</sup>Technical University of Munich
 
 **ICLR 2027**
 
